@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal IMC | Calculadora e Explicação</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">💪 **Portal IMC**</div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showSection('explicacao')">Início</a></li>
+                    <li><a href="#" onclick="showSection('calculadora')">Calculadora IMC</a></li>
+                    <li><a href="#" onclick="showSection('login')">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="login" class="content-section container">
+            <div class="form-card">
+                <h2>Acesso ao **Portal IMC**</h2>
+                <form id="form-login">
+                    <div class="form-group">
+                        <label for="usuario">Usuário:</label>
+                        <input type="text" id="usuario" name="usuario" placeholder="Seu nome de usuário" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="senha">Senha:</label>
+                        <input type="password" id="senha" name="senha" placeholder="Sua senha secreta" required>
+                    </div>
+                    <button type="submit" class="btn">Entrar</button>
+                </form>
+                <p style="margin-top: 15px; font-size: 0.9em;">
+                    <a href="#" onclick="showSection('explicacao'); return false;">Pular Login e Ver Conteúdo</a>
+                </p>
+            </div>
+        </section>
+
+        <section id="explicacao" class="content-section container hidden">
+            <h1>O que é o **Índice de Massa Corporal (IMC)**?</h1>
+            <p>O **Índice de Massa Corporal (IMC)** é uma medida internacional usada para calcular se uma pessoa está no peso ideal. Desenvolvido pelo polímata Lambert Adolphe Jacques Quetelet no século XIX, ele é o padrão mais prático para avaliar o risco de doenças associadas ao peso.</p>
+
+            <h3>Como o IMC é Calculado?</h3>
+            <p>A fórmula do IMC é simples e envolve apenas o seu peso e altura:</p>
+            $$ \text{IMC} = \frac{\text{Peso}}{\text{Altura}^2} $$
+            <p>O **Peso** deve ser inserido em **quilogramas (kg)** e a **Altura** em **metros (m)**. O resultado obtido é o seu índice, que será comparado a uma tabela de classificação para determinar se o seu peso é saudável, baixo, ou se está em sobrepeso/obesidade.</p>
+
+            <h3>Para que serve o cálculo?</h3>
+            <p>O IMC é uma ferramenta de **rastreamento**. Ele não faz um diagnóstico completo, mas indica se o peso pode estar aumentando o risco de problemas de saúde, como doenças cardiovasculares, diabetes e hipertensão. É um primeiro passo importante para conversar com um profissional de saúde.</p>
+            
+            <p style="text-align: center; margin-top: 30px;">
+                <a href="#" onclick="showSection('calculadora'); return false;" class="btn">Calcule seu IMC Agora!</a>
+            </p>
+        </section>
+
+        <section id="calculadora" class="content-section container hidden">
+            <div class="form-card">
+                <h2>Calculadora de **IMC**</h2>
+                <form id="form-imc">
+                    <div class="form-group">
+                        <label for="peso">Peso (kg):</label>
+                        <input type="number" id="peso" name="peso" step="0.1" min="1" placeholder="Ex: 75.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="altura">Altura (m):</label>
+                        <input type="number" id="altura" name="altura" step="0.01" min="0.5" placeholder="Ex: 1.78" required>
+                    </div>
+                    <button type="submit" class="btn">Calcular Meu IMC</button>
+                </form>
+
+                <div id="resultado"></div>
+            </div>
+
+            <table class="tabela-classificacao">
+                <caption>Tabela de Classificação do IMC (OMS)</caption>
+                <thead>
+                    <tr>
+                        <th>IMC (Índice de Massa Corporal)</th>
+                        <th>Classificação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Abaixo de 18,5</td>
+                        <td>**Abaixo do peso**</td>
+                    </tr>
+                    <tr>
+                        <td>Entre 18,5 e 24,9</td>
+                        <td>**Peso Normal** (Saudável)</td>
+                    </tr>
+                    <tr>
+                        <td>Entre 25,0 e 29,9</td>
+                        <td>**Sobrepeso**</td>
+                    </tr>
+                    <tr>
+                        <td>Entre 30,0 e 34,9</td>
+                        <td>**Obesidade Grau I**</td>
+                    </tr>
+                    <tr>
+                        <td>Entre 35,0 e 39,9</td>
+                        <td>**Obesidade Grau II** (Severa)</td>
+                    </tr>
+                    <tr>
+                        <td>40,0 e acima</td>
+                        <td>**Obesidade Grau III** (Mórbida)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Portal IMC. | Projeto Desenvolvido para fins Educacionais (HTML5/CSS/JavaScript).</p>
+        </div>
+    </footer>
+
+    <script>
+        // Função para alternar a visibilidade das seções
+        function showSection(idToShow) {
+            // Lista de todos os IDs das seções
+            const sections = ['login', 'explicacao', 'calculadora'];
+            
+            sections.forEach(id => {
+                const section = document.getElementById(id);
+                if (section) {
+                    // Adiciona a classe 'hidden' para todas as seções...
+                    section.classList.add('hidden');
+                }
+            });
+
+            // ...e remove a classe 'hidden' apenas da seção desejada
+            const activeSection = document.getElementById(idToShow);
+            if (activeSection) {
+                activeSection.classList.remove('hidden');
+            }
+        }
+
+        // 1. Inicializa mostrando a tela de login
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('login');
+        });
+
+
+        // 2. Lógica para o formulário de Login (Apenas simula a ação)
+        document.getElementById('form-login').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Após o "login", navega para a página inicial
+            showSection('explicacao');
+            // Opcional: Limpar campos de login
+            this.reset();
+        });
+
+
+        // 3. Lógica para o formulário de Cálculo de IMC
+        document.getElementById('form-imc').addEventListener('submit', function(e) {
+            e.preventDefault(); // Impede o envio do formulário padrão
+
+            const peso = parseFloat(document.getElementById('peso').value);
+            const altura = parseFloat(document.getElementById('altura').value);
+            const resultadoDiv = document.getElementById('resultado');
+
+            if (peso > 0 && altura > 0) {
+                // Cálculo: IMC = Peso / Altura²
+                const imc = peso / (altura * altura);
+                const imcFormatado = imc.toFixed(2);
+                let classificacao = '';
+
+                // Classificação (Baseada na Tabela)
+                if (imc < 18.5) {
+                    classificacao = 'Abaixo do peso';
+                } else if (imc < 25) {
+                    classificacao = 'Peso Normal (Saudável)';
+                } else if (imc < 30) {
+                    classificacao = 'Sobrepeso';
+                } else if (imc < 35) {
+                    classificacao = 'Obesidade Grau I';
+                } else if (imc < 40) {
+                    classificacao = 'Obesidade Grau II (Severa)';
+                } else {
+                    classificacao = 'Obesidade Grau III (Mórbida)';
+                }
+
+                resultadoDiv.innerHTML = `Seu IMC é **${imcFormatado}**.<br> Classificação: **${classificacao}**`;
+                resultadoDiv.style.display = 'block'; // Mostra o resultado
+            } else {
+                resultadoDiv.innerHTML = 'Por favor, insira valores válidos para peso e altura.';
+                resultadoDiv.style.display = 'block';
+            }
+        });
+
+    </script>
+</body>
+</html>

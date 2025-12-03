@@ -1,0 +1,236 @@
+:root {
+    /* Paleta de Cores */
+    --cor-primaria: #4CAF50; /* Verde Saúde */
+    --cor-secundaria: #66BB6A; /* Verde Claro (para hover) */
+    --cor-fundo: #F8F8F8; /* Fundo suave */
+    --cor-cabecalho-rodape: #FFFFFF; /* Branco para seções de elevação */
+    --cor-texto: #333333; /* Texto principal */
+    --cor-sombra: rgba(0, 0, 0, 0.1);
+    
+    /* Tipografia */
+    --fonte-principal: 'Arial', sans-serif;
+    --tamanho-titulo: 2.5rem;
+    --tamanho-subtitulo: 1.8rem;
+}
+
+/* ------------------- Base e Reset ------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    line-height: 1.6;
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: var(--cor-primaria);
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--cor-secundaria);
+}
+
+/* ------------------- Elementos Comuns ------------------- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Estilo para Botões */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--cor-primaria);
+    color: var(--cor-cabecalho-rodape);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, transform 0.1s;
+}
+
+.btn:hover {
+    background-color: var(--cor-secundaria);
+    transform: translateY(-1px);
+}
+
+/* ------------------- Cabeçalho (Header e Nav) ------------------- */
+header {
+    background-color: var(--cor-cabecalho-rodape);
+    box-shadow: 0 2px 4px var(--cor-sombra);
+    padding: 15px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--cor-primaria);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: var(--cor-texto);
+    font-weight: 500;
+}
+
+nav ul li a:hover {
+    color: var(--cor-primaria);
+}
+
+/* ------------------- Main Content ------------------- */
+main {
+    flex-grow: 1;
+    padding: 40px 0;
+}
+
+/* ------------------- Rodapé (Footer) ------------------- */
+footer {
+    background-color: var(--cor-cabecalho-rodape);
+    color: var(--cor-texto);
+    text-align: center;
+    padding: 20px 0;
+    margin-top: auto;
+    box-shadow: 0 -2px 4px var(--cor-sombra);
+    font-size: 0.9rem;
+}
+
+/* ------------------- Estilos Específicos para Páginas ------------------- */
+
+/* Login/Formulário IMC */
+.form-card {
+    background-color: var(--cor-cabecalho-rodape);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--cor-sombra);
+    max-width: 400px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+.form-card h2 {
+    margin-bottom: 20px;
+    color: var(--cor-primaria);
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+/* Seção de Conteúdo (Geral) */
+.content-section {
+    padding: 40px 0;
+    min-height: 50vh; /* Para garantir altura mínima do conteúdo */
+}
+
+.content-section h1 {
+    font-size: var(--tamanho-titulo);
+    color: var(--cor-primaria);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.content-section h3 {
+    font-size: var(--tamanho-subtitulo);
+    color: var(--cor-texto);
+    margin-top: 30px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--cor-primaria);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* Tabela de Classificação (IMC) */
+.tabela-classificacao {
+    margin: 30px auto 0; /* Centraliza a tabela */
+    max-width: 800px;
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela-classificacao caption {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: var(--cor-primaria);
+}
+
+.tabela-classificacao th, 
+.tabela-classificacao td {
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+.tabela-classificacao th {
+    background-color: var(--cor-primaria);
+    color: var(--cor-cabecalho-rodape);
+    font-weight: 600;
+}
+
+.tabela-classificacao tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.tabela-classificacao tr:hover {
+    background-color: #e0e0e0;
+}
+
+/* Resultado da Calculadora */
+#resultado {
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px solid var(--cor-primaria);
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--cor-primaria);
+    background-color: #e8f5e9;
+    display: none;
+}
+
+/* Controle de Exibição das Seções */
+.hidden {
+    display: none !important;
+}
